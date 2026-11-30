@@ -220,12 +220,13 @@ class Satsumaestro < Formula
       system ENV.cc, *flags, "sqlite-vec.c", *libs, "-o", shared_library("vec0")
       (venv.site_packages/"sqlite_vec").install shared_library("vec0")
     end
+    vec_version = resource("sqlite-vec").version
     (venv.site_packages/"sqlite_vec/__init__.py").write <<~PYTHON
       from os import path
       from sqlite3 import Connection
       from struct import pack
 
-      __version__ = "#{resource("sqlite-vec").version}"
+      __version__ = "#{vec_version}"
       __version_info__ = tuple(__version__.split("."))
 
 
@@ -279,6 +280,7 @@ class Satsumaestro < Formula
       sqlite_vec.load(db)
       print(db.execute("select vec_version()").fetchone()[0])
     PYTHON
-    assert_match "v#{resource("sqlite-vec").version}", shell_output("#{libexec}/bin/python vec.py")
+    vec_version = resource("sqlite-vec").version
+    assert_match "v#{vec_version}", shell_output("#{libexec}/bin/python vec.py")
   end
 end
