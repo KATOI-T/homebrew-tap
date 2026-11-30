@@ -3,14 +3,14 @@ class Satsumaestro < Formula
 
   desc "Agentic coding CLI that also runs on local LLMs"
   homepage "https://github.com/KATOI-T/SATSUMAESTRO"
-  url "https://files.pythonhosted.org/packages/97/14/fdd0494090d5166e99f21f20e0d77a5a0d6f207302601845717312ad4cdf/satsumaestro-0.5.3.tar.gz"
-  sha256 "ba8b2d91a7a95cbd1820381d19d297215097b75c91fe4cb1102a38d27e46f95d"
+  url "https://files.pythonhosted.org/packages/51/7d/53c21d85db257bf6dbdcc6d9b0d76d810607847b0c76f7484bf71db5388f/satsumaestro-0.5.4.tar.gz"
+  sha256 "d642a82e5a9255960f1ffd16bf8b5c8c8606bcb9443f887cf0c1438c0a747990"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.3"
-    sha256 cellar: :any, arm64_tahoe:   "56ecdbf3fff23d77e921430cac86541ac9458d9f836d691efb4ca0b048b48631"
-    sha256 cellar: :any, arm64_sequoia: "0e0d333639fafccde3c926046a63fc87b1cbe4b46f5afa6340a97982e54c9f19"
+    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.4"
+    sha256 cellar: :any, arm64_tahoe:   "89e5be4dc3ff04cd41c7c2a22fe1acc26d542a7d604371b70c46df4d4c5e1ce0"
+    sha256 cellar: :any, arm64_sequoia: "aa822baf242d9f8f28e2c79389c51efff6489520a9c20f10425c214936a1f4c0"
   end
 
   depends_on "rust" => :build # for jiter
@@ -226,12 +226,13 @@ class Satsumaestro < Formula
       system ENV.cc, *flags, "sqlite-vec.c", *libs, "-o", shared_library("vec0")
       (venv.site_packages/"sqlite_vec").install shared_library("vec0")
     end
+    vec_version = resource("sqlite-vec").version
     (venv.site_packages/"sqlite_vec/__init__.py").write <<~PYTHON
       from os import path
       from sqlite3 import Connection
       from struct import pack
 
-      __version__ = "#{resource("sqlite-vec").version}"
+      __version__ = "#{vec_version}"
       __version_info__ = tuple(__version__.split("."))
 
 
@@ -285,6 +286,7 @@ class Satsumaestro < Formula
       sqlite_vec.load(db)
       print(db.execute("select vec_version()").fetchone()[0])
     PYTHON
-    assert_match "v#{resource("sqlite-vec").version}", shell_output("#{libexec}/bin/python vec.py")
+    vec_version = resource("sqlite-vec").version
+    assert_match "v#{vec_version}", shell_output("#{libexec}/bin/python vec.py")
   end
 end
