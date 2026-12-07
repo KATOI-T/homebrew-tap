@@ -1,16 +1,16 @@
 class Satsumaestro < Formula
   include Language::Python::Virtualenv
 
-  desc "Agentic coding CLI that also runs on local LLMs"
+  desc "Agentic coding CLI that runs on local LLMs"
   homepage "https://github.com/KATOI-T/SATSUMAESTRO"
-  url "https://files.pythonhosted.org/packages/51/7d/53c21d85db257bf6dbdcc6d9b0d76d810607847b0c76f7484bf71db5388f/satsumaestro-0.5.4.tar.gz"
-  sha256 "d642a82e5a9255960f1ffd16bf8b5c8c8606bcb9443f887cf0c1438c0a747990"
+  url "https://files.pythonhosted.org/packages/37/5f/222019c8e47f856dc98fb45051ecb825421ae26da2691b265120aca20665/satsumaestro-0.5.5.tar.gz"
+  sha256 "d33539e2c698bcefbc92405b2ac854928bd70d2611914bd77f3c8ce7329ad86a"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.4"
-    sha256 cellar: :any, arm64_tahoe:   "89e5be4dc3ff04cd41c7c2a22fe1acc26d542a7d604371b70c46df4d4c5e1ce0"
-    sha256 cellar: :any, arm64_sequoia: "aa822baf242d9f8f28e2c79389c51efff6489520a9c20f10425c214936a1f4c0"
+    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.5"
+    sha256 cellar: :any, arm64_tahoe:   "2369be712321ffa6607a698d0b423a6c9a2f4efe37272a4537c44bc9a54dc88b"
+    sha256 cellar: :any, arm64_sequoia: "eb2f1914e58239e14a8b6bcd436c82cc8a5873d369fa4a6de68f041cb96076eb"
   end
 
   depends_on "rust" => :build # for jiter

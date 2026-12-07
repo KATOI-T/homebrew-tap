@@ -1,8 +1,8 @@
 # KATOI-T Homebrew tap
 
 The official [Homebrew](https://brew.sh) tap for
-[SATSUMAESTRO](https://github.com/KATOI-T/SATSUMAESTRO), an agentic coding CLI that also runs on
-local LLMs.
+[SATSUMAESTRO](https://github.com/KATOI-T/SATSUMAESTRO), an agentic coding CLI that runs on local
+LLMs.
 
 ```bash
 brew install katoi-t/tap/satsumaestro
