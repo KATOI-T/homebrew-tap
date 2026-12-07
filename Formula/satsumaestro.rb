@@ -7,6 +7,12 @@ class Satsumaestro < Formula
   sha256 "d33539e2c698bcefbc92405b2ac854928bd70d2611914bd77f3c8ce7329ad86a"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.5"
+    sha256 cellar: :any, arm64_tahoe:   "2369be712321ffa6607a698d0b423a6c9a2f4efe37272a4537c44bc9a54dc88b"
+    sha256 cellar: :any, arm64_sequoia: "eb2f1914e58239e14a8b6bcd436c82cc8a5873d369fa4a6de68f041cb96076eb"
+  end
+
   depends_on "rust" => :build # for jiter
   depends_on "certifi" => :no_linkage
   depends_on "cryptography" => :no_linkage
