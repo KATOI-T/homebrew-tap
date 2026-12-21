@@ -3,15 +3,9 @@ class Satsumaestro < Formula
 
   desc "Agentic coding CLI that runs on local LLMs"
   homepage "https://github.com/KATOI-T/SATSUMAESTRO"
-  url "https://files.pythonhosted.org/packages/d8/cc/bd5254c9eee3a44c578ba30fc961d8abde15745efe1774ebf41914ad4e59/satsumaestro-0.5.6.tar.gz"
-  sha256 "c7fb2ff496bbfe94adf1701d6db77748cadc8f60eb37fb4415d96ba11bb331a8"
+  url "https://files.pythonhosted.org/packages/18/5c/4005f2e9f0c01db8ee828887b0f5477297f33bafa93f9a1c23ad557cc0e7/satsumaestro-0.5.7.tar.gz"
+  sha256 "0521a4260caeedf6a1b976ad1d14aef63fa65da847bbfe4bf1cba0f97e74e02b"
   license "Apache-2.0"
-
-  bottle do
-    root_url "https://github.com/KATOI-T/homebrew-tap/releases/download/satsumaestro-0.5.6"
-    sha256 cellar: :any, arm64_tahoe:   "156314fdcd055de532d8d735d897422cc770c2aca5ce4bc10ff7101e4230abd1"
-    sha256 cellar: :any, arm64_sequoia: "6a3eb44d1b03b7f73d8eab2c525aa89898f221437c85788e5cb178a23f9365f5"
-  end
 
   depends_on "rust" => :build # for jiter
   depends_on "certifi" => :no_linkage
